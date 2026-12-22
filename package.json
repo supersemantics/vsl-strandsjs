@@ -1,0 +1,65 @@
+{
+  "name": "@supersemantics/vsl-strands",
+  "version": "0.1.0",
+  "description": "Strands Agents TypeScript SDK adapter for VSL (VERBA Specification Language) governance primitives -- TypeScript sibling of vsl-strands, implementing vsl-core's VSLAdapter conformance contract.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supersemantics/vsl-strandsjs.git"
+  },
+  "homepage": "https://github.com/supersemantics/vsl-strandsjs#readme",
+  "bugs": {
+    "url": "https://github.com/supersemantics/vsl-strandsjs/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.cjs.json && node scripts/mark-cjs-dist.mjs",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@supersemantics/vsl-core": "^0.3.1"
+  },
+  "peerDependencies": {
+    "@strands-agents/sdk": "^1.29.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@strands-agents/sdk": "1.29.0",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.11"
+  },
+  "keywords": [
+    "governance",
+    "ai-safety",
+    "guardrails",
+    "strands-agents",
+    "aws",
+    "bedrock",
+    "vsl",
+    "verba"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
