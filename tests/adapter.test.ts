@@ -50,6 +50,12 @@ describe("StrandsAdapter", () => {
     expect(error.reason).toContain("Refund Blocked");
   });
 
+  it.each(["false", "yes", 1, 0, null])("throws when a rule answers %j instead of true or false", async (answer) => {
+    const rule = (async () => answer) as unknown as () => Promise<boolean>;
+    const gate = new StrandsAdapter().compileInvariant(new Invariant({ name: "cap", description: "d", rule }));
+    await expect(gate({})).rejects.toBeInstanceOf(TypeError);
+  });
+
   it("refuses an empty identityKey", () => {
     expect(() => new StrandsAdapter({ identityKey: "" })).toThrow();
   });

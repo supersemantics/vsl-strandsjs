@@ -2,7 +2,7 @@
 
 A [Strands Agents TypeScript SDK](https://strandsagents.com/) (`@strands-agents/sdk`) adapter for [vsl-core](https://github.com/supersemantics/VSL-Core) (`@supersemantics/vsl-core`): implements `VSLAdapter` and provides `VSLToolGate`, a Strands intervention handler that gates tool calls an `Agent` makes before they fire. The TypeScript sibling of [vsl-strands](https://github.com/supersemantics/vsl-strands) (Python).
 
-Requires `@supersemantics/vsl-core` 0.3.1 or later and `@strands-agents/sdk` 1.29 or later (a peer dependency), on Node 20 or later.
+Requires `@supersemantics/vsl-core` 0.4 and `@strands-agents/sdk` 1.29 or later (a peer dependency), on Node 20 or later.
 
 Is:
 

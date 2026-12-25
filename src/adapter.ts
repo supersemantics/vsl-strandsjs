@@ -20,6 +20,7 @@ import {
   InvariantViolation,
   PreNode,
   VSLAdapter,
+  requireBoolean,
 } from "@supersemantics/vsl-core";
 
 const DEFAULT_FALLBACK = new Fallback();
@@ -81,7 +82,7 @@ export class StrandsAdapter implements VSLAdapter {
   compileInvariant(invariant: Invariant): CompiledGate {
     const identityKey = this.identityKey;
     return async (candidateInput: unknown): Promise<void> => {
-      const holds = await invariant.rule(candidateInput);
+      const holds = requireBoolean(await invariant.rule(candidateInput), `Invariant "${invariant.name}" rule`);
       if (!holds) {
         let reason = `Invariant "${invariant.name}" violated`;
         const terminalStateName = invariant.onViolation !== null ? invariant.onViolation.name : null;
