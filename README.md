@@ -132,4 +132,4 @@ The tests need no AWS credentials: they drive a real Strands `Agent` with a scri
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](https://github.com/supersemantics/vsl-strandsjs/blob/HEAD/LICENSE).

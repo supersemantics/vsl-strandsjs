@@ -2,7 +2,7 @@
 
 What changed in each release, and why. Newest first.
 
-## 0.1.0 (unreleased): first version
+## 0.1.0 (2026-12-29): first version
 
 **Added:** `StrandsAdapter`, a vsl-core `VSLAdapter` that passes `runConformanceSuite`, and
 `VSLToolGate`, a Strands TypeScript SDK intervention handler that runs compiled gates before named
